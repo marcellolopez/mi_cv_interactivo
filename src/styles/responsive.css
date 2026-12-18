@@ -2,12 +2,39 @@
 
 /* ---------- Responsive ---------- */
 @media (max-width: 600px) {
+  /* En el celular todo crece: casi todos los tamaños están en rem. */
+  html {
+    font-size: 18px;
+  }
+
+  /* La pantalla ocupa todo el alto y el ancho del teléfono, en vez de un
+     recuadro de alto fijo centrado con espacio vacío arriba y abajo. */
+  #root {
+    padding: 8px;
+    align-items: stretch;
+  }
+
+  .route-transition {
+    min-height: calc(100dvh - 16px);
+  }
+
   .screen.nes-container.is-dark {
-    padding: 1rem 0.9rem;
+    width: 100%;
+    height: calc(100dvh - 16px);
+    padding: 0.9rem 0.7rem;
+  }
+
+  .screen-body {
+    padding: 0.5rem 0.4rem 0.5rem 0.1rem;
+  }
+
+  .screen-footer {
+    padding-top: 0.75rem;
   }
 
   .hud {
-    font-size: 0.5rem;
+    font-size: 0.55rem;
+    margin-bottom: 0.75rem;
   }
 
   .menu {
@@ -41,6 +68,37 @@
   .menu-item.nes-btn {
     padding-left: 1.75rem;
     padding-right: 1.75rem;
+  }
+
+  /* Títulos de recuadros que no caben en pantallas angostas */
+  .inventory-slot.nes-container.with-title > .title {
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  /* Barra de XP a todo el ancho, con la duración arriba */
+  .xp {
+    flex-wrap: wrap;
+    row-gap: 0.4rem;
+  }
+
+  .xp-value {
+    margin-left: auto;
+  }
+
+  .xp-bar.nes-progress {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  /* Recuadros internos con menos relleno lateral para que el texto respire */
+  .screen-body .nes-container.is-dark:not(.is-rounded) {
+    padding: 1.5rem 0.9rem 1.1rem;
+  }
+
+  /* Menos sangría en las listas de objetivos para aprovechar el ancho */
+  .nes-list.quest-list {
+    padding-left: 1.1rem;
   }
 
   /* En móvil la notificación va arriba para no tapar el botón Volver */
